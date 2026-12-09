@@ -29,7 +29,16 @@ export const menu: MenuCategory[] = [
     description: "أطباق جماعية تكفي لعدة أفراد",
     items: [
       {
-        id: "sinia-sohab",
+        id: "sinia-elmarkb",
+        name: "صنية المركب",
+        price: 950,
+        offerPrice: 650,
+        description: "نص فرخة + نص كفتة + رز + عيش + سلطات",
+        image: "/sania-elmarkb.jfif",
+        isOffer: true,
+      },
+      {
+        id: "sinia-sohab",  
         name: "صينية الصحاب",
         price: 950,
         description: "نصف كفتة + نصف فرخة + طاجن لحمة بصل + رز شعرية",

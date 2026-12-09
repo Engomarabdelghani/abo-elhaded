@@ -6,6 +6,7 @@ import { restaurant } from "../data/restaurant";
 const links = [
   { href: "#home", label: "الرئيسية" },
   { href: "#videos", label: "الفيديوهات" },
+  { href: "#offers", label: "العروض" },
   { href: "#menu", label: "المنيو" },
   { href: "#contact", label: "تواصل معنا" },
 ];
