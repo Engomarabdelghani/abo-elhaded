@@ -31,18 +31,14 @@ export const menu: MenuCategory[] = [
       {
         id: "sinia-elmarkb",
         name: "صنية المركب",
-        price: 950,
-        offerPrice: 650,
-        description: "نص فرخة + نص كفتة + رز + عيش + سلطات",
+        price: 650,
+        offerPrice: 450,
+        offerEndDate: "2027-01-01T23:59:59+02:00",
+        description: "نص فرخة + نص كفتة+ربع ممبار + رز + عيش + سلطات",
         image: "/sania-elmarkb.jfif",
         isOffer: true,
       },
-      {
-        id: "sinia-sohab",  
-        name: "صينية الصحاب",
-        price: 950,
-        description: "نصف كفتة + نصف فرخة + طاجن لحمة بصل + رز شعرية",
-      },
+  
       {
         id: "sinia-forsan",
         name: "صينية الفرسان",

@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Flame } from "lucide-react";
+import { useEffect, useState } from "react";
 import type { MenuCategory } from "../types/menu";
+import { isOfferActive } from "../utils/offer";
 import SectionTitle from "./SectionTitle";
 
 type Props = {
@@ -11,11 +13,60 @@ function fmt(n: number) {
   return n.toLocaleString("ar-EG");
 }
 
+function Countdown({ endDate }: { endDate: string }) {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const remaining = Math.max(0, new Date(endDate).getTime() - now);
+  const totalSeconds = Math.floor(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const units = [
+    { value: days, label: "يوم" },
+    { value: hours, label: "ساعة" },
+    { value: minutes, label: "دقيقة" },
+    { value: seconds, label: "ثانية" },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96, y: -8 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="mt-4 w-full rounded-xl border border-gold/30 bg-gradient-to-l from-burgundy/70 via-black/20 to-burgundy/70 px-2 py-3"
+      dir="rtl"
+    >
+      <p className="mb-2 text-center text-xs font-bold text-cream-dim">ينتهي العرض خلال</p>
+      <div className="grid grid-cols-4 gap-1.5">
+        {units.map((unit) => (
+          <div
+            key={unit.label}
+            className="relative flex min-h-14 flex-col items-center justify-center overflow-hidden rounded-lg border border-gold/15 bg-black/20 px-1"
+          >
+            <span className="absolute inset-x-3 top-0 h-px bg-gradient-to-l from-transparent via-gold/70 to-transparent" />
+            <span className="font-display text-xl sm:text-2xl font-black text-gold tabular-nums">
+              {unit.value.toLocaleString("ar-EG", { minimumIntegerDigits: 2 })}
+            </span>
+            <span className="mt-1 text-[10px] sm:text-xs text-cream-dim">{unit.label}</span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 export default function OffersSection({ categories }: Props) {
   // يجمع أي صنف عليه isOffer:true من أي فئة تلقائيًا — مفيش داعي
   // لتكرار البيانات أو تعديل أي حاجة تانية غير الصنف نفسه في menu.ts
   const offers = categories.flatMap((cat) =>
-    cat.items.filter((item) => item.isOffer).map((item) => ({ item, categoryName: cat.name }))
+    cat.items.filter(isOfferActive).map((item) => ({ item, categoryName: cat.name }))
   );
 
   if (offers.length === 0) return null;
@@ -89,6 +140,7 @@ export default function OffersSection({ categories }: Props) {
                   )
                 )}
               </div>
+              {item.offerEndDate && <Countdown endDate={item.offerEndDate} />}
             </div>
           </motion.div>
         ))}

@@ -25,6 +25,7 @@ export type MenuItem = {
   isPlaceholder?: boolean;
   isOffer?: boolean;
   offerPrice?: number;
+  offerEndDate?: string;
 };
 
 export type MenuCategory = {

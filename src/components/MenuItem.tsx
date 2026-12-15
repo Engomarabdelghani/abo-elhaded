@@ -1,4 +1,5 @@
 import type { MenuItem as MenuItemType } from "../types/menu";
+import { isOfferActive } from "../utils/offer";
 
 type Props = {
   item: MenuItemType;
@@ -42,6 +43,7 @@ function smallestPrice(obj: Record<string, number | undefined>, order: string[])
 }
 
 export default function MenuItem({ item }: Props) {
+  const offerActive = isOfferActive(item);
   const weightKeys = item.weightPrices
     ? weightOrder.filter((k) => typeof item.weightPrices![k as keyof typeof item.weightPrices] === "number")
     : [];
@@ -71,7 +73,7 @@ export default function MenuItem({ item }: Props) {
           {item.isPlaceholder && (
             <span className="ms-1.5 text-[10px] font-normal text-gold/80 align-middle">(للتأكيد)</span>
           )}
-          {item.isOffer && (
+          {offerActive && (
             <span className="ms-1.5 text-[10px] font-display font-bold text-cream bg-ember rounded-full px-2 py-0.5 align-middle">
               عرض
             </span>
@@ -80,7 +82,7 @@ export default function MenuItem({ item }: Props) {
 
         {isPlainPrice && (
           <span className="font-display font-bold text-ember text-sm sm:text-base whitespace-nowrap shrink-0 flex items-baseline gap-1.5">
-            {item.isOffer && typeof item.offerPrice === "number" ? (
+            {offerActive && typeof item.offerPrice === "number" ? (
               <>
                 <span className="text-gold">{fmt(item.offerPrice)} ج</span>
                 <span className="text-cream-dim/50 text-xs line-through">{fmt(item.price!)} ج</span>
