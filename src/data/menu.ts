@@ -29,6 +29,17 @@ export const menu: MenuCategory[] = [
     description: "أطباق جماعية تكفي لعدة أفراد",
     items: [
       {
+        id: "sinia-elgallad",
+        name: "صينية الجلاد",
+        price: 1500,
+        offerPrice: 999,
+        offerStartDate: "2026-12-31T00:00:00+02:00",
+        offerEndDate: "2026-12-31T23:59:59+02:00",
+        offerOnly: true,
+        description: "نص كفتة + نص فراخ + ربع ممبار + طاجن ورق عنب كوارع + ٢ حمام + رز + سلطات + طحينة",
+        isOffer: true,
+      },
+      {
         id: "sinia-elmarkb",
         name: "صنية المركب",
         price: 650,

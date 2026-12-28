@@ -1,5 +1,6 @@
 import type { MenuItem as MenuItemType } from "../types/menu";
-import { isOfferActive } from "../utils/offer";
+import { formatOfferDay, getOfferStatus } from "../utils/offer";
+import { useNow } from "../utils/useNow";
 
 type Props = {
   item: MenuItemType;
@@ -43,7 +44,9 @@ function smallestPrice(obj: Record<string, number | undefined>, order: string[])
 }
 
 export default function MenuItem({ item }: Props) {
-  const offerActive = isOfferActive(item);
+  const status = getOfferStatus(item, useNow());
+  // قبل يوم العرض بنعرض سعره ومعاه التاريخ
+  const offerActive = status === "active" || status === "upcoming";
   const weightKeys = item.weightPrices
     ? weightOrder.filter((k) => typeof item.weightPrices![k as keyof typeof item.weightPrices] === "number")
     : [];
@@ -65,6 +68,8 @@ export default function MenuItem({ item }: Props) {
     ? smallestPrice(item.sizePrices as Record<string, number>, sizeOrder)
     : undefined;
 
+  if (status === "ended" && item.offerOnly) return null;
+
   return (
     <li className="py-2.5 border-b border-dashed border-cream/10 last:border-none">
       <div className="flex items-baseline justify-between gap-3">
@@ -75,7 +80,7 @@ export default function MenuItem({ item }: Props) {
           )}
           {offerActive && (
             <span className="ms-1.5 text-[10px] font-display font-bold text-cream bg-ember rounded-full px-2 py-0.5 align-middle">
-              عرض
+              {item.offerStartDate ? `عرض يوم ${formatOfferDay(item.offerStartDate)} فقط` : "عرض"}
             </span>
           )}
         </span>

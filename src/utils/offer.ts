@@ -1,10 +1,16 @@
 import type { MenuItem } from "../types/menu";
 
-export function isOfferActive(item: MenuItem): boolean {
-  if (!item.isOffer) return false;
-  if (!item.offerEndDate) return true;
+export type OfferStatus = "none" | "upcoming" | "active" | "ended";
 
-  return Date.now() < new Date(item.offerEndDate).getTime();
+export function getOfferStatus(item: MenuItem, now = Date.now()): OfferStatus {
+  if (!item.isOffer) return "none";
+  if (item.offerEndDate && now >= new Date(item.offerEndDate).getTime()) return "ended";
+  if (item.offerStartDate && now < new Date(item.offerStartDate).getTime()) return "upcoming";
+  return "active";
+}
+
+export function formatOfferDay(date: string): string {
+  return new Date(date).toLocaleDateString("ar-EG", { day: "numeric", month: "long", timeZone: "Africa/Cairo" });
 }
 
 export function formatOfferEndDate(item: MenuItem): string | null {

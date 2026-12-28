@@ -7,42 +7,38 @@ export type RestaurantVideo = {
   duration?: string;
 };
 
-// ملاحظة: روابط الفيديوهات (src) والمدد (duration) الحقيقية غير متوفرة حاليًا — استبدلها بالبيانات الفعلية عند توفرها.
 export const heroVideo: RestaurantVideo = {
-  id: "hero",
-  title: "ابو الحديد",
-  description: "مين هو أبو الحديد !!",
-  duration: "0:27",
-  src: "/videos/hero.mp4",
-};
+    id: "warak-enab",
+    title: "ورق عنب كوارع",
+    description: "طاجن ورق العنب بالكوارع",
+    duration: "1:09",
+    src: "/videos/warak-enab.mp4",
+    poster: "/videos/warak-enab.jpg",
+  };
 
 export const videos: RestaurantVideo[] = [
   {
-    id: "About",
-    title: " أجواء ابوالحديد ",
-    description: "عيش الاجواء مع ابو الحديد",
-    duration: "0:27",
-    src: "/videos/About.mp4",
-    },
-  {
-    id: "foskia-prep",
-    title: "تحضير الفسدقية",
-    description: "الفسدقية اختراااع ",
-    duration: "0:42",
-    src: "/videos/fosdkia.mp4",
+    id: "serving",
+    title: "تقديم الأكل",
+    description: "طريقة التقديم عند أبو الحديد",
+    duration: "1:07",
+    src: "/videos/serving.mp4",
+    poster: "/videos/serving.jpg",
   },
   {
-    id: "basbousa",
-    title: " البسبوسة اختراع 😉",
-    description: "جولة سريعة في أجواء أبو الحديد",
-    duration: "0:50",
-    src: "/videos/basbosa.mp4",
+    id: "hamam",
+    title: "الحمام",
+    description: "حمام أبو الحديد",
+    duration: "0:47",
+    src: "/videos/hamam.mp4",
+    poster: "/videos/hamam.jpg",
   },
   {
-    id: "soany",
-    title: "صواني",
-    description: "سوااني ابو الحديد متتفوتش ",
-    duration: "0:37",
-    src: "/videos/soany.mp4",
+    id: "kebda",
+    title: "الكبدة",
+    description: "كبدة أبو الحديد",
+    duration: "0:38",
+    src: "/videos/kebda.mp4",
+    poster: "/videos/kebda.jpg",
   },
 ];

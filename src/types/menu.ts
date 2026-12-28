@@ -26,6 +26,8 @@ export type MenuItem = {
   isOffer?: boolean;
   offerPrice?: number;
   offerEndDate?: string;
+  offerStartDate?: string; // العرض يتعلن عنه قبلها ويشتغل منها
+  offerOnly?: boolean; // الصنف يختفي خالص بعد انتهاء العرض
 };
 
 export type MenuCategory = {
