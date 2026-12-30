@@ -42,7 +42,7 @@ export const menu: MenuCategory[] = [
       },
       {
         id: "sinia-elmarkb",
-        name: "صنية المركب",
+        name: "صينية المركب",
         price: 650,
         offerPrice: 450,
         offerEndDate: "2027-01-01T23:59:59+02:00",
