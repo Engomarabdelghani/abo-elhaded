@@ -31,7 +31,7 @@ export const menu: MenuCategory[] = [
       {
         id: "sinia-elgallad",
         image: "/images/sinia-elgallad.jpg",
-        name: "صينية الجلاد",
+        name: "صنية الجلاد",
         price: 1500,
         offerPrice: 999,
         offerStartDate: "2026-12-31T00:00:00+02:00",
@@ -42,7 +42,7 @@ export const menu: MenuCategory[] = [
       },
       {
         id: "sinia-elmarkb",
-        name: "صينية المركب",
+        name: "صنية المركب",
         price: 650,
         offerPrice: 450,
         offerEndDate: "2027-01-01T23:59:59+02:00",
@@ -53,13 +53,13 @@ export const menu: MenuCategory[] = [
   
       {
         id: "sinia-forsan",
-        name: "صينية الفرسان",
+        name: "صنية الفرسان",
         price: 1350,
         description: "ثلث كفتة + نصف فرخة + 3 حمامات + 3 سمبوسة + محشي مشكل + أرز + سلطات",
       },
       {
         id: "sinia-sahra",
-        name: "صينية السهرة",
+        name: "صنية السهرة",
         price: 1750,
         description: "نصف كفتة + نصف فرخة + ربع استيك + ربع سجق + طاجن ورق عنب كوارع + ربع ممبار + 4 سمبوسة + أرز + سلطة",
       },
@@ -71,7 +71,7 @@ export const menu: MenuCategory[] = [
       },
       {
         id: "sinia-azoma",
-        name: "صينية العزومة",
+        name: "صنية العزومة",
         price: 3000,
         description: "نصف كفتة + نصف استيك + نصف شيش + 6 حمامات + ورقة سجق + أرز + سلطات",
       },
