@@ -94,7 +94,7 @@ export default function OffersSection({ categories }: Props) {
 
               <div className="md:flex">
                 {item.image && (
-                  <img src={item.image} alt={item.name} className="aspect-[16/10] w-full object-cover md:aspect-auto md:w-2/5" />
+                  <img src={item.image} alt={item.name} className="block h-auto w-full md:w-2/5 md:self-center" />
                 )}
 
                 <div className="flex-1 p-5 sm:p-8">

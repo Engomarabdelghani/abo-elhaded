@@ -30,6 +30,7 @@ export const menu: MenuCategory[] = [
     items: [
       {
         id: "sinia-elgallad",
+        image: "/images/sinia-elgallad.jpg",
         name: "صينية الجلاد",
         price: 1500,
         offerPrice: 999,
